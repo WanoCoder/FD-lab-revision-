@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>task manager </title>
+    </head>
+
+    <body>
+        <h2> enter task </h2>
+        <input type="text" placeholder="enter your task" id="task">
+        <button onclick="add()"> add </button>
+        <ul id="list"> </ul>
+        <script>
+            function add(){
+            let t = document.getElementById("task").value;
+            if (t == "") return;
+            document.getElementById("list").innerHTML += 
+            `<li> ${t} <button onclick="edit(this)">edit</button>  
+            <button onclick="del(this)">delete</button></li>`;
+            document.getElementById("task").value = "";}
+
+            function edit(btn){
+                let t = prompt("edit your task");
+                if(t != null && t != ""){
+                btn.parentNode.firstChild.textContent = t;
+                }
+            }
+            
+            function del(btn){
+            btn.parentNode.remove();
+            }
+
+       </script>
+   </body>
+</html> 

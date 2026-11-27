@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> attendance </title>
+        <script src="https://unpkg.com/react@18/umd/react.development.js">
+        <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js">
+        <script src="https://unpkg.com/@babel/standalone/babel.min.js">        
+    </head>
+
+    <body>
+    
+        <h2> student attendance </h2>
+        
+        <div id = "root"> </div>
+
+        <script type="text/babel">
+
+        function student(props){
+
+            const [present,setpresent] = React.useState(false);
+
+            return (
+                <div>
+                <h3> {props.name} </h3>
+                <p> reg no: {props.regno} </p>
+                <p> status: {present?"p":"A"}</P>
+                <button onclick={()=>setpresent(!present)}> button </button>
+        </div>
+        );
+        }
+        function app(){
+            return (<div>
+            <h2> studentt attendance </h2>
+            <student name="tom" regno="1">
+            <student name="bom" regno="2">
+            <student name="dom" regno="3"> </div>
+
+       ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+       </script>
+   </body>
+</html> 
